@@ -9,18 +9,18 @@ A tiny flower-discovery game. Explore outside, photograph flowers, and grow a co
 - **14 recognizable flowers** start as muted circular badges, including common and scientific names.
 - **Choose or drop a photo**, then receive up to three possible flower matches.
 - **Confirm** the matching flower to unlock its badge and update the collection progress.
-- **No account, no database, no API key, no server**. Discoveries are stored in your browser's \`localStorage\`.
+- **No account, no database, no API key, no server**. Discoveries are stored in your browser's `localStorage`.
 - **Photos are not uploaded to our server**. Inference runs in-browser with [Transformers.js](https://huggingface.co/docs/transformers.js) and the [Xenova/clip-vit-base-patch32](https://huggingface.co/Xenova/clip-vit-base-patch32) model. The browser downloads the model files from external services on first use.
 
 ## Run
 
-Open \`index.html\` via a local HTTP server (modules may be restricted on \`file://\`):
+Open `index.html` via a local HTTP server (modules may be restricted on `file://`):
 
-\`\`\`bash
+```bash
 python -m http.server 8000
-\`\`\`
+```
 
-Open \`http://localhost:8000\`. No build process or dependency installation needed.
+Open `http://localhost:8000`. No build process or dependency installation needed.
 
 ## Publish on GitHub Pages
 

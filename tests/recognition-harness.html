@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Recognition smoke test</title>
+<body><pre id="result">Loading real model…</pre><script type="module">
+import {createRecognizer, MODEL_INFO} from '../src/recognition/index.js';
+import {FLOWERS} from '../src/catalog.js';
+window.runRecognitionSmoke = async () => {
+  const recognizer = await createRecognizer();
+  const manifest = await (await fetch('./fixtures/recognition/manifest.json')).json();
+  const results = [];
+  try {
+    for (const fixture of manifest) {
+      const image = new Image();
+      image.src = './fixtures/recognition/' + fixture.file;
+      await image.decode();
+      const start = performance.now();
+      const result = await recognizer.identify(image);
+      const sourceTaxon = fixture.query.split(' ').slice(0, 2).join(' ');
+      const expected = FLOWERS.find(flower => flower.id === fixture.expected || flower.latin === sourceTaxon)?.id || null;
+      results.push({id:fixture.id, expected, originalCatalogId:fixture.expected,
+        group:fixture.expected === null ? 'negative-control' : expected === null ? 'deferred-species' : 'catalog-species', actual:result.candidate?.id || null,
+        status:result.status, reason:result.reason, elapsedMs:Math.round(performance.now()-start),
+        pass:(result.candidate?.id || null)===expected, diagnostics:result.diagnostics});
+      document.querySelector('#result').textContent = JSON.stringify(results, null, 2);
+    }
+  } finally { recognizer.close(); }
+  const report = {generatedAt:new Date().toISOString(), model:MODEL_INFO,
+    note:'Small public-photo smoke set, not accuracy estimate; no field/mobile validation.', results};
+  document.querySelector('#result').textContent = JSON.stringify(report, null, 2);
+  return report;
+};
+</script></body></html>

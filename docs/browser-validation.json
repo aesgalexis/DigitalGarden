@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-11-06T08:38:39.312Z",
+  "recognition": "mocked adapter; does not measure model accuracy",
+  "results": [
+    {
+      "name": "Mobile collection is camera-only and fits viewport",
+      "status": "passed"
+    },
+    {
+      "name": "New camera capture requires confirmation and stores the full-resolution photo",
+      "status": "passed"
+    },
+    {
+      "name": "Unlocked coin flips to the saved photograph and persists after reload",
+      "status": "passed"
+    },
+    {
+      "name": "Repeated capture increments sightings and preserves representative photo and date",
+      "status": "passed"
+    },
+    {
+      "name": "Unknown image cannot unlock a circle",
+      "status": "passed"
+    },
+    {
+      "name": "Recognition failure cannot offer confirmation or change discoveries",
+      "status": "passed"
+    },
+    {
+      "name": "IndexedDB write failure keeps circle locked and confirmation can be retried",
+      "status": "passed"
+    },
+    {
+      "name": "Closing the camera stops media tracks",
+      "status": "passed"
+    },
+    {
+      "name": "Camera denial gives a recoverable error without a file-picker fallback",
+      "status": "passed"
+    },
+    {
+      "name": "Browser without camera support keeps collection usable and has no upload fallback",
+      "status": "passed"
+    },
+    {
+      "name": "Desktop layout fits and has no uncaught browser exceptions",
+      "status": "passed"
+    },
+    {
+      "name": "Rarity borders stay neutral until hover or keyboard focus",
+      "status": "passed"
+    },
+    {
+      "name": "Collection fits narrow phones and tablet widths",
+      "status": "passed"
+    }
+  ]
+}

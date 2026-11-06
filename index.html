@@ -2,76 +2,43 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f7f2">
-  <meta name="description" content="A tiny real-world flower discovery game. Photograph flowers, identify them on-device and grow your collection.">
-  <title>DigitalGarden — collect the flowers you find</title>
+  <meta name="description" content="A collection of the flowers you find.">
+  <title>DigitalGarden</title>
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" type="module"></script>
 </head>
 <body>
-  <div class="page">
-    <header class="site-header">
-      <a href="./" class="brand" aria-label="DigitalGarden home"><span class="brand-mark" aria-hidden="true">✿</span><span>digital<span class="brand-accent">garden</span></span></a>
-      <span class="edition">A LITTLE FIELD GUIDE · MVP 01</span>
+  <main class="page">
+    <header class="collection-header">
+      <h1>digital<span>garden</span></h1>
+      <div class="progress" id="progress" role="progressbar" aria-label="Flowers discovered" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><span id="found-count">0</span><span class="progress-divider">/</span><span id="total-count">—</span></div>
     </header>
-
-    <main>
-      <section class="hero" aria-labelledby="page-title">
-        <div class="hero-copy">
-          <span class="eyebrow"><span class="eyebrow-dot"></span> THE WORLD IS YOUR GARDEN</span>
-          <h1 id="page-title">Collect flowers.<br><em>Not pixels.</em></h1>
-          <p>Step outside. Find a flower. Take its picture. See what blooms in your collection.</p>
-          <div class="hero-actions">
-            <label for="photo-input" class="primary-button"><span aria-hidden="true">⌁</span> Identify a flower <span aria-hidden="true">↗</span></label>
-            <span class="quiet-note">No account. No uploads. Just curiosity.</span>
-          </div>
-        </div>
-        <div class="hero-flower" aria-hidden="true">
-          <div class="sun-disc"><span>🌻</span></div>
-          <span class="floating-label">FIELD NOTE Nº 001 <span>✦</span></span>
-        </div>
-      </section>
-
-      <section class="scanner" aria-labelledby="scanner-title">
-        <div class="section-head scanner-head">
-          <div><span class="eyebrow muted">YOUR NEXT DISCOVERY</span><h2 id="scanner-title">Find something beautiful.</h2></div>
-          <span class="section-index">01 / DISCOVER</span>
-        </div>
-
-        <input id="photo-input" class="visually-hidden" type="file" accept="image/*" aria-describedby="scanner-note">
-        <div id="dropzone" class="dropzone">
-          <div class="dropzone-empty" id="dropzone-empty">
-            <div class="upload-icon" aria-hidden="true">✳</div>
-            <p><label for="photo-input" class="inline-link">Choose a photo</label> or drop one here</p>
-            <span id="scanner-note">A single, clearly visible flower works best. JPG, PNG or HEIC if supported by your browser.</span>
-          </div>
-          <div class="dropzone-preview" id="dropzone-preview" hidden>
-            <img id="preview-image" alt="Flower photo selected for identification">
-            <div class="preview-copy"><span class="eyebrow muted">YOUR PHOTO</span><strong id="preview-name"></strong><label for="photo-input" class="inline-link">Change photo ↗</label></div>
-          </div>
-        </div>
-        <div id="scan-status" class="scan-status" role="status" aria-live="polite">A tiny digital field guide, powered by your own browser.</div>
-        <div id="suggestions" class="suggestions" hidden aria-label="Possible flower matches"></div>
-        <p class="scan-disclaimer">Recognition is experimental. The model compares your photo with this small collection — it cannot verify a species with certainty. You confirm every discovery.</p>
-      </section>
-
-      <section class="collection" aria-labelledby="collection-title">
-        <div class="section-head collection-head">
-          <div><span class="eyebrow muted">A GARDEN OF LITTLE VICTORIES</span><h2 id="collection-title">Your collection<span class="title-dot">.</span></h2></div>
-          <span class="section-index">02 / COLLECT</span>
-        </div>
-        <div class="progress-panel">
-          <div class="progress-number"><strong id="found-count">0</strong><span class="progress-divider">/</span><span id="total-count">14</span></div>
-          <div class="progress-copy"><strong>Flowers found</strong><span id="progress-message">Every garden starts somewhere.</span></div>
-          <div class="progress-track" role="progressbar" aria-label="Collection completion" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0" id="progress-track"><div id="progress-fill"></div></div>
-        </div>
-        <div id="flower-grid" class="flower-grid" aria-label="Flower collection"></div>
-        <div class="collection-footer"><p id="flower-note" role="status" aria-live="polite">Grey petals are waiting for you.</p><button id="clear-collection" class="reset-button" type="button">Reset collection</button></div>
-      </section>
-    </main>
-
-    <footer class="footer"><span>Made to grow. <span class="small-flower">✿</span> A small experiment in noticing the world.</span><a href="https://github.com/aesgalexis/DigitalGarden" target="_blank" rel="noopener noreferrer">Open source on GitHub ↗</a></footer>
-  </div>
+    <p id="app-status" class="app-status" role="status" aria-live="polite">Opening your collection…</p>
+    <section aria-label="Your flower collection"><div id="flower-grid" class="flower-grid"></div></section>
+    <footer class="collection-footer">
+      <details class="collection-info">
+        <summary>About the borders</summary>
+        <p>Hover over a flower to see its rarity border. On touch screens, press and hold. Keyboard focus also reveals it.</p>
+        <p>Based on the frequency of GBIF records in Spain. This is not a measure of abundance or conservation status.</p>
+        <ul class="rarity-key"><li><i class="rarity-common"></i>Common</li><li><i class="rarity-uncommon"></i>Uncommon</li><li><i class="rarity-rare"></i>Rare</li></ul>
+        <p>Your photos and discoveries stay in this browser. Clearing its data removes your collection.</p>
+      </details>
+    </footer>
+    <div class="camera-dock"><button id="open-camera" class="camera-button" type="button" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 5 9.5 3h5L16 5h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><circle cx="12" cy="12.5" r="4"/></svg>
+      <span>Photograph a flower</span>
+    </button></div>
+  </main>
+  <dialog id="camera-dialog" aria-labelledby="camera-title">
+    <div class="camera-shell">
+      <header class="camera-header"><h2 id="camera-title">New flower</h2><button id="close-camera" class="icon-button" type="button" aria-label="Close camera">×</button></header>
+      <div class="viewfinder" id="viewfinder"><video id="camera-video" autoplay playsinline muted aria-label="Camera preview"></video><img id="capture-preview" alt="The photograph you just captured" hidden><span class="viewfinder-guide" aria-hidden="true"></span></div>
+      <p id="camera-status" class="camera-status" role="status" aria-live="polite">Opening camera…</p>
+      <div id="match-result" class="match-result" hidden><span id="match-icon" aria-hidden="true"></span><div><strong id="match-name"></strong><em id="match-latin"></em></div></div>
+      <div class="camera-actions"><button id="capture-photo" class="solid-button" type="button" disabled>Capture</button><button id="retake-photo" class="text-button" type="button" hidden>Retake photo</button><button id="confirm-discovery" class="solid-button" type="button" hidden>Confirm flower</button></div>
+    </div>
+  </dialog>
 </body>
 </html>

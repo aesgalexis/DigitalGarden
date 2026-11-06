@@ -1,175 +1,169 @@
-// DigitalGarden — lightweight, client-side discovery prototype.
-// No accounts, server, API keys, or photo uploads. Model weights are downloaded from Hugging Face.
-const FLOWERS = [
-  { id: 'sunflower', name: 'Sunflower', latin: 'Helianthus annuus', icon: '🌻', prompt: 'a close-up photo of a sunflower flower' },
-  { id: 'poppy', name: 'Red poppy', latin: 'Papaver rhoeas', icon: '🏵️', prompt: 'a close-up photo of a red poppy flower' },
-  { id: 'tulip', name: 'Tulip', latin: 'Tulipa gesneriana', icon: '🌷', prompt: 'a close-up photo of a tulip flower' },
-  { id: 'lavender', name: 'Lavender', latin: 'Lavandula angustifolia', icon: '🪻', prompt: 'a close-up photo of lavender flowers' },
-  { id: 'daisy', name: 'Common daisy', latin: 'Bellis perennis', icon: '🌼', prompt: 'a close-up photo of a small white common daisy flower with yellow center' },
-  { id: 'dandelion', name: 'Dandelion', latin: 'Taraxacum officinale', icon: '🌼', prompt: 'a close-up photo of a bright yellow dandelion flower' },
-  { id: 'hibiscus', name: 'Hibiscus', latin: 'Hibiscus rosa-sinensis', icon: '🌺', prompt: 'a close-up photo of a tropical hibiscus flower' },
-  { id: 'daffodil', name: 'Daffodil', latin: 'Narcissus pseudonarcissus', icon: '🌼', prompt: 'a close-up photo of a yellow daffodil narcissus flower' },
-  { id: 'hydrangea', name: 'Hydrangea', latin: 'Hydrangea macrophylla', icon: '🪻', prompt: 'a close-up photo of a round cluster of hydrangea flowers' },
-  { id: 'foxglove', name: 'Foxglove', latin: 'Digitalis purpurea', icon: '🌸', prompt: 'a close-up photo of foxglove purple bell shaped flowers on a tall stem' },
-  { id: 'marigold', name: 'Pot marigold', latin: 'Calendula officinalis', icon: '🏵️', prompt: 'a close-up photo of an orange calendula pot marigold flower' },
-  { id: 'calla', name: 'Calla lily', latin: 'Zantedeschia aethiopica', icon: '🌷', prompt: 'a close-up photo of a white calla lily flower' },
-  { id: 'bluebell', name: 'Bluebell', latin: 'Hyacinthoides non-scripta', icon: '🪻', prompt: 'a close-up photo of bluebell flowers hanging from a curved stem' },
-  { id: 'strelitzia', name: 'Bird of paradise', latin: 'Strelitzia reginae', icon: '🌺', prompt: 'a close-up photo of an orange and blue bird of paradise strelitzia flower' },
-];
-const STORAGE_KEY = 'digitalgarden.discoveries.v1';
-const root = document.getElementById('flower-grid');
-const input = document.getElementById('photo-input');
-const dropzone = document.getElementById('dropzone');
-const preview = document.getElementById('dropzone-preview');
-const empty = document.getElementById('dropzone-empty');
-const status = document.getElementById('scan-status');
-const suggestions = document.getElementById('suggestions');
-let discoveries = readDiscoveries();
-let classifierPromise;
-let photoUrl;
-let scanNumber = 0;
+import { FLOWERS } from './src/catalog.js';
+import { Camera } from './src/camera.js';
+import { listDiscoveries, saveCapture } from './src/storage.js';
+import { createRecognizer } from './src/recognition/index.js';
 
-function readDiscoveries() {
-  try {
-    const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
-  } catch {
-    return {};
-  }
+const $ = id => document.getElementById(id);
+const camera = new Camera($('camera-video'));
+const dialog = $('camera-dialog');
+const discoveries = new Map();
+const photoUrls = new Map();
+let capture, candidate, previewUrl, recognizerPromise;
+let session = 0;
+let saving = false;
+
+function setStatus(id, text, error = false) {
+  $(id).textContent = text;
+  $(id).classList.toggle('error', error);
 }
-function saveDiscoveries() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(discoveries)); }
-  catch { setStatus('This browser could not save your collection. Check your storage settings.', 'error'); }
-}
-function setStatus(message, style = '') {
-  status.textContent = message;
-  status.className = 'scan-status' + (style ? ' ' + style : '');
-}
-function makeElement(tag, className, text) {
+function element(tag, className, text) {
   const el = document.createElement(tag);
   if (className) el.className = className;
   if (text !== undefined) el.textContent = text;
   return el;
 }
 function render() {
-  root.replaceChildren();
-  const count = FLOWERS.filter(f => discoveries[f.id]).length;
-  document.getElementById('found-count').textContent = count;
-  document.getElementById('total-count').textContent = FLOWERS.length;
-  document.getElementById('progress-track').setAttribute('aria-valuemax', String(FLOWERS.length));
-  document.getElementById('progress-track').setAttribute('aria-valuenow', String(count));
-  document.getElementById('progress-fill').style.width = (100 * count / FLOWERS.length) + '%';
-  document.getElementById('progress-message').textContent = count === 0 ? 'Every garden starts somewhere.' : count === FLOWERS.length ? 'You found every flower. What a garden!' : 'Keep looking. They are out there.';
+  for (const url of photoUrls.values()) URL.revokeObjectURL(url);
+  photoUrls.clear();
+  $('flower-grid').replaceChildren();
+  const count = FLOWERS.filter(flower => discoveries.has(flower.id)).length;
+  $('found-count').textContent = String(count);
+  $('total-count').textContent = String(FLOWERS.length);
+  $('progress').setAttribute('aria-valuenow', String(count));
+  $('progress').setAttribute('aria-valuemax', String(FLOWERS.length));
+  $('progress').setAttribute('aria-valuetext', `${count} of ${FLOWERS.length} flowers discovered`);
   for (const flower of FLOWERS) {
-    const found = Boolean(discoveries[flower.id]);
-    const button = makeElement('button', 'flower-card' + (found ? ' found' : ''));
-    button.type = 'button';
-    button.setAttribute('aria-label', flower.name + (found ? ': discovered' : ': not discovered'));
-    const orb = makeElement('span', 'flower-orb');
-    const icon = makeElement('span', 'flower-emoji', flower.icon);
-    icon.setAttribute('aria-hidden', 'true');
-    orb.append(icon);
-    if (found) orb.append(makeElement('span', 'flower-check', '✓'));
-    button.append(orb, makeElement('span', 'flower-title', flower.name), makeElement('span', 'flower-latin', flower.latin));
-    button.addEventListener('click', () => {
-      document.getElementById('flower-note').textContent = found ? flower.name + ' · Discovered ' + new Date(discoveries[flower.id]).toLocaleDateString() : flower.name + ' · Find it outside and scan a photo to unlock it.';
+    const record = discoveries.get(flower.id);
+    const rarity = { common: 'Common', uncommon: 'Uncommon', rare: 'Rare' }[flower.rarity];
+    const card = element('button', 'flower-card' + (record ? ' found' : ''));
+    card.type = 'button'; card.dataset.speciesId = flower.id; card.dataset.rarity = flower.rarity;
+    card.setAttribute('aria-label', `${flower.name}, ${rarity}. ${record ? 'Discovered. View photograph.' : 'Not yet discovered.'}`);
+    if (record) card.setAttribute('aria-pressed', 'false');
+    const coin = element('span', 'coin');
+    const front = element('span', 'coin-face coin-front');
+    front.setAttribute('aria-hidden', 'true'); front.append(element('span', 'flower-emoji', flower.icon)); coin.append(front);
+    if (record) {
+      const back = element('span', 'coin-face coin-back'); back.setAttribute('aria-hidden', 'true');
+      const photo = element('img'); const url = URL.createObjectURL(record.photo);
+      photoUrls.set(flower.id, url); photo.src = url; photo.alt = ''; photo.draggable = false;
+      back.append(photo); coin.append(back);
+    }
+    card.append(coin, element('span', 'flower-name', flower.name), element('span', 'flower-latin', flower.latin));
+    const date = record ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(record.discoveredAt)) : '';
+    card.append(element('span', 'discovery-date', date));
+    card.addEventListener('click', () => {
+      if (!record) { setStatus('app-status', `${flower.name}: photograph a real flower to discover it.`); return; }
+      const flipped = card.classList.toggle('is-flipped'); card.setAttribute('aria-pressed', String(flipped));
+      card.setAttribute('aria-label', `${flower.name}. ${flipped ? `Your photograph from ${date}. Return to icon.` : 'View photograph.'}`);
     });
-    root.append(button);
+    $('flower-grid').append(card);
   }
 }
-async function loadClassifier() {
-  if (!classifierPromise) {
-    classifierPromise = (async () => {
-      // Load lazily: a first scan downloads a large quantized model (~190 MB).
-      const { pipeline, env } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2');
-      env.allowLocalModels = false;
-      return pipeline('zero-shot-image-classification', 'Xenova/clip-vit-base-patch32', { dtype: 'q4' });
-    })().catch(error => {
-      classifierPromise = undefined; // allow a retry
-      throw error;
-    });
-  }
-  return classifierPromise;
+function clearCapture() {
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  previewUrl = capture = candidate = undefined;
+  $('capture-preview').hidden = true; $('capture-preview').removeAttribute('src');
+  $('camera-video').hidden = false; $('viewfinder').classList.remove('has-photo');
+  $('match-result').hidden = true; $('retake-photo').hidden = true; $('confirm-discovery').hidden = true;
+  $('confirm-discovery').disabled = false; $('capture-photo').hidden = false; $('capture-photo').disabled = true;
 }
-function showMatches(predictions) {
-  suggestions.replaceChildren();
-  const title = makeElement('h3', '', 'Does one of these look right?');
-  const list = makeElement('div', 'suggestion-list');
-  const options = predictions.slice(0, 3);
-  for (const option of options) {
-    const flower = FLOWERS.find(f => f.prompt === option.label);
-    if (!flower) continue;
-    const button = makeElement('button', 'suggestion-button');
-    button.type = 'button';
-    button.append(makeElement('span', 'suggestion-icon', flower.icon));
-    const text = makeElement('span');
-    text.append(makeElement('strong', '', flower.name), makeElement('small', '', flower.latin));
-    button.append(text);
-    button.addEventListener('click', () => unlock(flower));
-    list.append(button);
-  }
-  suggestions.append(title, list, makeElement('p', 'suggestions-note', "These are possible matches, not a botanical diagnosis. If none looks right, don't unlock anything."));
-  suggestions.hidden = !list.childElementCount;
-}
-function unlock(flower) {
-  if (!discoveries[flower.id]) {
-    discoveries[flower.id] = new Date().toISOString();
-    saveDiscoveries();
-    setStatus('✿ ' + flower.name + ' added to your collection!', 'success');
-  } else {
-    setStatus('You already discovered ' + flower.name + '. Try another flower!', 'success');
-  }
-  suggestions.hidden = true;
-  document.getElementById('flower-note').textContent = flower.name + ' discovered. Keep exploring.';
-  render();
-}
-async function scanPhoto(file) {
-  if (!file) return;
-  if (!file.type.startsWith('image/')) { setStatus('Please choose an image file.', 'error'); return; }
-  if (file.size > 15 * 1024 * 1024) { setStatus('Please use an image smaller than 15 MB.', 'error'); return; }
-  const myScan = ++scanNumber;
-  if (photoUrl) URL.revokeObjectURL(photoUrl);
-  photoUrl = URL.createObjectURL(file);
-  document.getElementById('preview-image').src = photoUrl;
-  document.getElementById('preview-name').textContent = file.name;
-  empty.hidden = true;
-  preview.hidden = false;
-  suggestions.hidden = true;
-  setStatus('Loading local flower recognition. The first scan may download around 190 MB of model files…');
+async function startCamera() {
+  const current = ++session;
+  clearCapture(); setStatus('camera-status', 'Opening camera…');
   try {
-    const classify = await loadClassifier();
-    if (myScan !== scanNumber) return;
-    setStatus('Comparing your photo against ' + FLOWERS.length + ' flowers…');
-    const result = await classify(photoUrl, FLOWERS.map(f => f.prompt));
-    if (myScan !== scanNumber) return;
-    const matches = Array.isArray(result[0]) ? result[0] : result;
-    if (!Array.isArray(matches) || !matches.length) throw new Error('No recognition results');
-    showMatches(matches.slice().sort((a, b) => b.score - a.score));
-    setStatus('Here are the closest matches. Confirm only if you recognize the flower.');
+    const started = await camera.start();
+    if (!started || current !== session || !dialog.open) return;
+    $('capture-photo').disabled = false;
+    setStatus('camera-status', 'Move close to a single flower and focus before capturing.');
   } catch (error) {
-    if (myScan !== scanNumber) return;
-    console.error('Flower recognition failed:', error);
-    setStatus('Recognition could not start. You need an internet connection for the initial model download, and a browser with enough memory. Try again.', 'error');
+    if (current !== session || !dialog.open) return;
+    setStatus('camera-status', error.message, true); $('capture-photo').hidden = true;
+    $('retake-photo').hidden = false; $('retake-photo').textContent = 'Retry camera';
   }
 }
-input.addEventListener('change', () => {
-  scanPhoto(input.files && input.files[0]);
-  // Allow selecting the same photo a second time.
-  input.value = '';
+function closeCamera() {
+  if (saving) return;
+  session++; camera.stop(); clearCapture();
+  if (dialog.open) dialog.close();
+}
+$('open-camera').addEventListener('click', () => { dialog.showModal(); startCamera(); });
+$('close-camera').addEventListener('click', closeCamera);
+dialog.addEventListener('cancel', event => { event.preventDefault(); closeCamera(); });
+dialog.addEventListener('close', () => { session++; camera.stop(); clearCapture(); });
+$('retake-photo').addEventListener('click', () => { $('retake-photo').textContent = 'Retake photo'; startCamera(); });
+$('capture-photo').addEventListener('click', async () => {
+  const current = session;
+  $('capture-photo').disabled = true; setStatus('camera-status', 'Capturing…');
+  try {
+    const shot = await camera.capture();
+    if (current !== session || !dialog.open) return;
+    capture = shot; camera.stop(); previewUrl = URL.createObjectURL(shot.photo);
+    $('capture-preview').src = previewUrl; $('capture-preview').hidden = false; $('camera-video').hidden = true;
+    $('viewfinder').classList.add('has-photo'); $('capture-photo').hidden = true;
+    setStatus('camera-status', 'Preparing recognition…');
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    if (!recognizerPromise) {
+      recognizerPromise = createRecognizer({ onProgress: message => {
+        if (dialog.open && capture) setStatus('camera-status', typeof message === 'string' ? message : 'Loading recognition…');
+      } }).catch(error => { recognizerPromise = undefined; throw error; });
+    }
+    const recognizer = await recognizerPromise;
+    if (current !== session || !dialog.open) return;
+    setStatus('camera-status', 'Identifying the flower…');
+    const result = await recognizer.identify(shot.canvas);
+    if (current !== session || !dialog.open) return;
+    candidate = result.status === 'match' ? FLOWERS.find(flower => flower.id === result.candidate?.id) : undefined;
+    if (candidate) {
+      $('match-icon').textContent = candidate.icon; $('match-name').textContent = candidate.name; $('match-latin').textContent = candidate.latin;
+      $('match-result').hidden = false; $('confirm-discovery').hidden = false;
+      const repeated = discoveries.has(candidate.id);
+      $('confirm-discovery').textContent = repeated ? 'Confirm another sighting' : 'Confirm flower';
+      setStatus('camera-status', repeated ? 'Is this your flower? It is already in your collection; your first photograph will be kept.' : 'This looks like a possible match. Confirm only if it matches the flower you see.');
+    } else {
+      setStatus('camera-status', 'Flower not identified. Try more light and a close view of a single flower. It may not be in the collection.');
+    }
+  } catch (error) {
+    if (current !== session || !dialog.open) return;
+    camera.stop(); $('capture-photo').hidden = true;
+    setStatus('camera-status', capture ? 'Could not identify the flower. Check your connection and try again.' : error.message, true);
+    console.error('DigitalGarden capture:', error);
+  } finally {
+    if (current === session && dialog.open) $('retake-photo').hidden = false;
+  }
 });
-for (const eventName of ['dragenter', 'dragover']) {
-  dropzone.addEventListener(eventName, e => { e.preventDefault(); dropzone.classList.add('drag-over'); });
-}
-for (const eventName of ['dragleave', 'drop']) {
-  dropzone.addEventListener(eventName, e => { e.preventDefault(); dropzone.classList.remove('drag-over'); });
-}
-dropzone.addEventListener('drop', e => scanPhoto(e.dataTransfer.files[0]));
-document.getElementById('clear-collection').addEventListener('click', () => {
-  if (!Object.keys(discoveries).length) return;
-  if (!confirm('Clear your flower collection from this browser? This cannot be undone.')) return;
-  discoveries = {};
-  saveDiscoveries();
+$('confirm-discovery').addEventListener('click', async () => {
+  if (saving || !capture || !candidate) return;
+  saving = true; $('confirm-discovery').disabled = true; $('retake-photo').disabled = true; $('close-camera').disabled = true;
+  setStatus('camera-status', 'Saving photograph…');
+  try {
+    const flower = candidate;
+    const { record, isNew } = await saveCapture({ speciesId: flower.id, photo: capture.photo, capturedAt: capture.capturedAt });
+    discoveries.set(flower.id, record); render(); saving = false; closeCamera();
+    setStatus('app-status', isNew ? `${flower.name} discovered. Tap its circle to see your photograph.` : `${flower.name}: another sighting saved. Your first photograph has been kept.`);
+  } catch (error) {
+    setStatus('camera-status', 'Could not save the photograph. Check your available storage and confirm again. Your collection has not changed.', true);
+    console.error('DigitalGarden storage:', error);
+  } finally {
+    saving = false; $('confirm-discovery').disabled = false; $('retake-photo').disabled = false; $('close-camera').disabled = false;
+  }
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden && dialog.open && !saving) closeCamera(); });
+window.addEventListener('pagehide', () => {
+  session++; camera.stop();
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  for (const url of photoUrls.values()) URL.revokeObjectURL(url);
+});
+// A back/forward-cache restore keeps the DOM but needs fresh Blob URLs.
+window.addEventListener('pageshow', event => { if (event.persisted) initialize(); });
+async function initialize() {
   render();
-  document.getElementById('flower-note').textContent = 'Fresh start. A whole garden to discover.';
-});
-render();
+  try {
+    const saved = await listDiscoveries();
+    for (const record of saved) if (record.photo instanceof Blob && FLOWERS.some(flower => flower.id === record.speciesId)) discoveries.set(record.speciesId, record);
+    render(); setStatus('app-status', ''); $('open-camera').disabled = false;
+  } catch (error) {
+    setStatus('app-status', 'Could not open local storage. Allow this site to store data and reload to keep your photographs.', true);
+    console.error('DigitalGarden initialization:', error);
+  }
+}
+initialize();

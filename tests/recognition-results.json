@@ -1,0 +1,3680 @@
+{
+  "generatedAt": "2026-11-06T08:43:02.475Z",
+  "model": {
+    "id": "google-aiy-plants-v1-3",
+    "bytes": 5056146,
+    "sha256": "9ff2cc02d066fc266045ce299f04fb76907d9313d576881b61c255aa19433521",
+    "runtime": "@mediapipe/tasks-vision@0.10.21"
+  },
+  "note": "Small public-photo smoke set, not accuracy estimate; no field/mobile validation.",
+  "results": [
+    {
+      "id": "sunflower",
+      "expected": "sunflower",
+      "originalCatalogId": "sunflower",
+      "group": "catalog-species",
+      "actual": "sunflower",
+      "status": "match",
+      "elapsedMs": 302,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Helianthus annuus",
+              "score": 0.79296875
+            },
+            {
+              "label": "Helianthus maximiliani",
+              "score": 0.05859375
+            },
+            {
+              "label": "Leucanthemum vulgare",
+              "score": 0.01171875
+            },
+            {
+              "label": "Heliopsis helianthoides",
+              "score": 0.01171875
+            },
+            {
+              "label": "Verbesina encelioides",
+              "score": 0.0078125
+            }
+          ],
+          [
+            {
+              "label": "Helianthus annuus",
+              "score": 0.921875
+            },
+            {
+              "label": "Leucanthemum vulgare",
+              "score": 0.01171875
+            },
+            {
+              "label": "Helianthus maximiliani",
+              "score": 0.01171875
+            },
+            {
+              "label": "Heliopsis helianthoides",
+              "score": 0.0078125
+            },
+            {
+              "label": "Helenium bigelovii",
+              "score": 0.00390625
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "poppy",
+      "expected": "poppy",
+      "originalCatalogId": "poppy",
+      "group": "catalog-species",
+      "actual": "poppy",
+      "status": "match",
+      "elapsedMs": 43,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Papaver rhoeas",
+              "score": 0.90625
+            },
+            {
+              "label": "Rosa rubiginosa",
+              "score": 0.0234375
+            },
+            {
+              "label": "Sphaeralcea ambigua",
+              "score": 0.01953125
+            },
+            {
+              "label": "Echinocereus mojavensis",
+              "score": 0.01171875
+            },
+            {
+              "label": "Gaillardia pulchella",
+              "score": 0.00390625
+            }
+          ],
+          [
+            {
+              "label": "Papaver rhoeas",
+              "score": 0.96875
+            },
+            {
+              "label": "Sphaeralcea ambigua",
+              "score": 0.01171875
+            },
+            {
+              "label": "Eschscholzia californica",
+              "score": 0.00390625
+            },
+            {
+              "label": "Amorpha fruticosa",
+              "score": 0
+            },
+            {
+              "label": "Penstemon digitalis",
+              "score": 0
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "daisy",
+      "expected": "daisy",
+      "originalCatalogId": "daisy",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "outside-catalog",
+      "elapsedMs": 43,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Erigeron philadelphicus",
+              "score": 0.1875
+            },
+            {
+              "label": "Bellis perennis",
+              "score": 0.11328125
+            },
+            {
+              "label": "Erigeron annuus",
+              "score": 0.0859375
+            },
+            {
+              "label": "Trifolium repens",
+              "score": 0.0625
+            },
+            {
+              "label": "Erigeron strigosus",
+              "score": 0.0390625
+            }
+          ],
+          [
+            {
+              "label": "Erigeron annuus",
+              "score": 0.2265625
+            },
+            {
+              "label": "Bellis perennis",
+              "score": 0.18359375
+            },
+            {
+              "label": "Erigeron philadelphicus",
+              "score": 0.16796875
+            },
+            {
+              "label": "Erigeron strigosus",
+              "score": 0.11328125
+            },
+            {
+              "label": "Erigeron karvinskianus",
+              "score": 0.046875
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "foxglove",
+      "expected": "foxglove",
+      "originalCatalogId": "foxglove",
+      "group": "catalog-species",
+      "actual": "foxglove",
+      "status": "match",
+      "elapsedMs": 55,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Digitalis purpurea",
+              "score": 0.87109375
+            },
+            {
+              "label": "Pedicularis attollens",
+              "score": 0.00390625
+            },
+            {
+              "label": "Rubus spectabilis",
+              "score": 0.00390625
+            },
+            {
+              "label": "Lathyrus latifolius",
+              "score": 0.00390625
+            },
+            {
+              "label": "Penstemon newberryi",
+              "score": 0.00390625
+            }
+          ],
+          [
+            {
+              "label": "Digitalis purpurea",
+              "score": 0.85546875
+            },
+            {
+              "label": "Lathyrus latifolius",
+              "score": 0.00390625
+            },
+            {
+              "label": "Antirrhinum majus",
+              "score": 0.00390625
+            },
+            {
+              "label": "Campanula rapunculoides",
+              "score": 0.00390625
+            },
+            {
+              "label": "Penstemon newberryi",
+              "score": 0.00390625
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "marigold",
+      "expected": "marigold",
+      "originalCatalogId": "marigold",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "outside-catalog",
+      "elapsedMs": 48,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Hamamelis virginiana",
+              "score": 0.08984375
+            },
+            {
+              "label": "Plantago lanceolata",
+              "score": 0.02734375
+            },
+            {
+              "label": "Phegopteris connectilis",
+              "score": 0.01953125
+            },
+            {
+              "label": "Quercus macrocarpa",
+              "score": 0.015625
+            },
+            {
+              "label": "Magnolia grandiflora",
+              "score": 0.015625
+            }
+          ],
+          [
+            {
+              "label": "Pellaea andromedifolia",
+              "score": 0.0234375
+            },
+            {
+              "label": "Hamamelis virginiana",
+              "score": 0.01953125
+            },
+            {
+              "label": "Dioscorea villosa",
+              "score": 0.01953125
+            },
+            {
+              "label": "Polytaenia texana",
+              "score": 0.01953125
+            },
+            {
+              "label": "Nelumbo lutea",
+              "score": 0.01953125
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "calla",
+      "expected": "calla",
+      "originalCatalogId": "calla",
+      "group": "catalog-species",
+      "actual": "calla",
+      "status": "match",
+      "elapsedMs": 48,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Zantedeschia aethiopica",
+              "score": 0.9375
+            },
+            {
+              "label": "Trillium grandiflorum",
+              "score": 0.00390625
+            },
+            {
+              "label": "Amorpha fruticosa",
+              "score": 0
+            },
+            {
+              "label": "Penstemon digitalis",
+              "score": 0
+            },
+            {
+              "label": "Betula lenta",
+              "score": 0
+            }
+          ],
+          [
+            {
+              "label": "Zantedeschia aethiopica",
+              "score": 0.96875
+            },
+            {
+              "label": "Amorpha fruticosa",
+              "score": 0
+            },
+            {
+              "label": "Penstemon digitalis",
+              "score": 0
+            },
+            {
+              "label": "Betula lenta",
+              "score": 0
+            },
+            {
+              "label": "Urtica dioica",
+              "score": 0
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "bluebell",
+      "expected": "bluebell",
+      "originalCatalogId": "bluebell",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "low-score",
+      "elapsedMs": 63,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Hyacinthoides non-scripta",
+              "score": 0.50390625
+            },
+            {
+              "label": "Delphinium carolinianum",
+              "score": 0.07421875
+            },
+            {
+              "label": "Campanula rotundifolia",
+              "score": 0.046875
+            },
+            {
+              "label": "Delphinium glaucum",
+              "score": 0.01953125
+            },
+            {
+              "label": "Lobelia siphilitica",
+              "score": 0.01953125
+            }
+          ],
+          [
+            {
+              "label": "Hyacinthoides non-scripta",
+              "score": 0.8515625
+            },
+            {
+              "label": "Delphinium glaucum",
+              "score": 0.01171875
+            },
+            {
+              "label": "Delphinium carolinianum",
+              "score": 0.0078125
+            },
+            {
+              "label": "Aquilegia vulgaris",
+              "score": 0.0078125
+            },
+            {
+              "label": "Lobelia siphilitica",
+              "score": 0.0078125
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "strelitzia",
+      "expected": "strelitzia",
+      "originalCatalogId": "strelitzia",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "low-score",
+      "elapsedMs": 41,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Strelitzia reginae",
+              "score": 0.21484375
+            },
+            {
+              "label": "Mentzelia laevicaulis",
+              "score": 0.09765625
+            },
+            {
+              "label": "Tragopogon dubius",
+              "score": 0.078125
+            },
+            {
+              "label": "Tragopogon pratensis",
+              "score": 0.03125
+            },
+            {
+              "label": "Centaurea solstitialis",
+              "score": 0.01953125
+            }
+          ],
+          [
+            {
+              "label": "Strelitzia reginae",
+              "score": 0.46875
+            },
+            {
+              "label": "Tragopogon dubius",
+              "score": 0.05078125
+            },
+            {
+              "label": "Mentzelia laevicaulis",
+              "score": 0.046875
+            },
+            {
+              "label": "Tragopogon pratensis",
+              "score": 0.015625
+            },
+            {
+              "label": "Erythronium americanum",
+              "score": 0.015625
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "unknown-dandelion",
+      "expected": null,
+      "originalCatalogId": null,
+      "group": "negative-control",
+      "actual": null,
+      "status": "unknown",
+      "reason": "outside-catalog",
+      "elapsedMs": 45,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Hamamelis virginiana",
+              "score": 0.0546875
+            },
+            {
+              "label": "Epipactis helleborine",
+              "score": 0.0390625
+            },
+            {
+              "label": "Carex intumescens",
+              "score": 0.03515625
+            },
+            {
+              "label": "Lycopus americanus",
+              "score": 0.02734375
+            },
+            {
+              "label": "Monarda punctata",
+              "score": 0.0234375
+            }
+          ],
+          [
+            {
+              "label": "Epipactis helleborine",
+              "score": 0.078125
+            },
+            {
+              "label": "Taraxacum officinale",
+              "score": 0.0390625
+            },
+            {
+              "label": "Epipactis gigantea",
+              "score": 0.03515625
+            },
+            {
+              "label": "Hamamelis virginiana",
+              "score": 0.01953125
+            },
+            {
+              "label": "Carex intumescens",
+              "score": 0.01953125
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "unknown-daffodil",
+      "expected": "daffodil",
+      "originalCatalogId": null,
+      "group": "negative-control",
+      "actual": null,
+      "status": "unknown",
+      "reason": "outside-catalog",
+      "elapsedMs": 44,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Corylus avellana",
+              "score": 0.04296875
+            },
+            {
+              "label": "Cucurbita foetidissima",
+              "score": 0.03515625
+            },
+            {
+              "label": "Corylus cornuta californica",
+              "score": 0.03515625
+            },
+            {
+              "label": "Romneya coulteri",
+              "score": 0.03125
+            },
+            {
+              "label": "Glebionis coronaria",
+              "score": 0.03125
+            }
+          ],
+          [
+            {
+              "label": "Corylus avellana",
+              "score": 0.0390625
+            },
+            {
+              "label": "Cypripedium parviflorum pubescens",
+              "score": 0.03515625
+            },
+            {
+              "label": "Cucurbita foetidissima",
+              "score": 0.02734375
+            },
+            {
+              "label": "Arisaema triphyllum",
+              "score": 0.0234375
+            },
+            {
+              "label": "Romneya coulteri",
+              "score": 0.01953125
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "unknown-hibiscus",
+      "expected": "hibiscus",
+      "originalCatalogId": null,
+      "group": "negative-control",
+      "actual": null,
+      "status": "unknown",
+      "reason": "inconsistent-views",
+      "elapsedMs": 43,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Papaver rhoeas",
+              "score": 0.30078125
+            },
+            {
+              "label": "Spathodea campanulata",
+              "score": 0.18359375
+            },
+            {
+              "label": "Calochortus venustus",
+              "score": 0.0390625
+            },
+            {
+              "label": "Ferocactus wislizeni",
+              "score": 0.03515625
+            },
+            {
+              "label": "Delonix regia",
+              "score": 0.03515625
+            }
+          ],
+          [
+            {
+              "label": "Spathodea campanulata",
+              "score": 0.2890625
+            },
+            {
+              "label": "Ferocactus wislizeni",
+              "score": 0.1953125
+            },
+            {
+              "label": "Papaver rhoeas",
+              "score": 0.04296875
+            },
+            {
+              "label": "Hibiscus rosa-sinensis",
+              "score": 0.03515625
+            },
+            {
+              "label": "Echinocactus horizonthalonius",
+              "score": 0.03125
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "object-chair",
+      "expected": null,
+      "originalCatalogId": null,
+      "group": "negative-control",
+      "actual": null,
+      "status": "unknown",
+      "reason": "outside-catalog",
+      "elapsedMs": 41,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "None",
+              "score": 0.875
+            },
+            {
+              "label": "Amorpha fruticosa",
+              "score": 0
+            },
+            {
+              "label": "Penstemon digitalis",
+              "score": 0
+            },
+            {
+              "label": "Betula lenta",
+              "score": 0
+            },
+            {
+              "label": "Urtica dioica",
+              "score": 0
+            }
+          ],
+          [
+            {
+              "label": "None",
+              "score": 0.91015625
+            },
+            {
+              "label": "Amorpha fruticosa",
+              "score": 0
+            },
+            {
+              "label": "Penstemon digitalis",
+              "score": 0
+            },
+            {
+              "label": "Betula lenta",
+              "score": 0
+            },
+            {
+              "label": "Urtica dioica",
+              "score": 0
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "object-mug",
+      "expected": null,
+      "originalCatalogId": null,
+      "group": "negative-control",
+      "actual": null,
+      "status": "unknown",
+      "reason": "outside-catalog",
+      "elapsedMs": 47,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "None",
+              "score": 0.94140625
+            },
+            {
+              "label": "Amorpha fruticosa",
+              "score": 0
+            },
+            {
+              "label": "Penstemon digitalis",
+              "score": 0
+            },
+            {
+              "label": "Betula lenta",
+              "score": 0
+            },
+            {
+              "label": "Urtica dioica",
+              "score": 0
+            }
+          ],
+          [
+            {
+              "label": "None",
+              "score": 0.94921875
+            },
+            {
+              "label": "Amorpha fruticosa",
+              "score": 0
+            },
+            {
+              "label": "Penstemon digitalis",
+              "score": 0
+            },
+            {
+              "label": "Betula lenta",
+              "score": 0
+            },
+            {
+              "label": "Urtica dioica",
+              "score": 0
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "object-dog",
+      "expected": null,
+      "originalCatalogId": null,
+      "group": "negative-control",
+      "actual": null,
+      "status": "unknown",
+      "reason": "outside-catalog",
+      "elapsedMs": 62,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Asclepias speciosa",
+              "score": 0.34375
+            },
+            {
+              "label": "Asclepias syriaca",
+              "score": 0.10546875
+            },
+            {
+              "label": "Asclepias fascicularis",
+              "score": 0.078125
+            },
+            {
+              "label": "Asclepias eriocarpa",
+              "score": 0.0390625
+            },
+            {
+              "label": "Opuntia basilaris",
+              "score": 0.02734375
+            }
+          ],
+          [
+            {
+              "label": "Asclepias fascicularis",
+              "score": 0.21875
+            },
+            {
+              "label": "Asclepias speciosa",
+              "score": 0.21875
+            },
+            {
+              "label": "Asclepias asperula",
+              "score": 0.1328125
+            },
+            {
+              "label": "Datura wrightii",
+              "score": 0.0546875
+            },
+            {
+              "label": "Asclepias syriaca",
+              "score": 0.05078125
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "sunflower-bloom",
+      "expected": "sunflower",
+      "originalCatalogId": "sunflower",
+      "group": "catalog-species",
+      "actual": "sunflower",
+      "status": "match",
+      "elapsedMs": 55,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Helianthus annuus",
+              "score": 0.875
+            },
+            {
+              "label": "Helianthus maximiliani",
+              "score": 0.03125
+            },
+            {
+              "label": "Silphium laciniatum",
+              "score": 0.015625
+            },
+            {
+              "label": "Inula helenium",
+              "score": 0.0078125
+            },
+            {
+              "label": "Rudbeckia hirta",
+              "score": 0.00390625
+            }
+          ],
+          [
+            {
+              "label": "Helianthus annuus",
+              "score": 0.953125
+            },
+            {
+              "label": "Helianthus maximiliani",
+              "score": 0.015625
+            },
+            {
+              "label": "Silphium laciniatum",
+              "score": 0.00390625
+            },
+            {
+              "label": "Amorpha fruticosa",
+              "score": 0
+            },
+            {
+              "label": "Penstemon digitalis",
+              "score": 0
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "poppy-bloom",
+      "expected": "poppy",
+      "originalCatalogId": "poppy",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "low-score",
+      "elapsedMs": 51,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Papaver rhoeas",
+              "score": 0.453125
+            },
+            {
+              "label": "Eschscholzia californica",
+              "score": 0.09375
+            },
+            {
+              "label": "Sphaeralcea ambigua",
+              "score": 0.0703125
+            },
+            {
+              "label": "Hieracium aurantiacum",
+              "score": 0.01953125
+            },
+            {
+              "label": "Lilium michiganense",
+              "score": 0.01171875
+            }
+          ],
+          [
+            {
+              "label": "Papaver rhoeas",
+              "score": 0.40625
+            },
+            {
+              "label": "Eschscholzia californica",
+              "score": 0.11328125
+            },
+            {
+              "label": "Sphaeralcea ambigua",
+              "score": 0.05078125
+            },
+            {
+              "label": "Hieracium aurantiacum",
+              "score": 0.01953125
+            },
+            {
+              "label": "Tropaeolum majus",
+              "score": 0.01171875
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "daisy-bloom",
+      "expected": "daisy",
+      "originalCatalogId": "daisy",
+      "group": "catalog-species",
+      "actual": "daisy",
+      "status": "match",
+      "elapsedMs": 60,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Bellis perennis",
+              "score": 0.86328125
+            },
+            {
+              "label": "Erigeron karvinskianus",
+              "score": 0.03125
+            },
+            {
+              "label": "Leucanthemum vulgare",
+              "score": 0.03125
+            },
+            {
+              "label": "Erigeron strigosus",
+              "score": 0.00390625
+            },
+            {
+              "label": "Erigeron glaucus",
+              "score": 0.00390625
+            }
+          ],
+          [
+            {
+              "label": "Bellis perennis",
+              "score": 0.81640625
+            },
+            {
+              "label": "Leucanthemum vulgare",
+              "score": 0.03515625
+            },
+            {
+              "label": "Erigeron karvinskianus",
+              "score": 0.0234375
+            },
+            {
+              "label": "Taraxacum officinale",
+              "score": 0.00390625
+            },
+            {
+              "label": "Erigeron strigosus",
+              "score": 0.00390625
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "foxglove-bloom",
+      "expected": "foxglove",
+      "originalCatalogId": "foxglove",
+      "group": "catalog-species",
+      "actual": "foxglove",
+      "status": "match",
+      "elapsedMs": 55,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Digitalis purpurea",
+              "score": 0.98828125
+            },
+            {
+              "label": "Amorpha fruticosa",
+              "score": 0
+            },
+            {
+              "label": "Penstemon digitalis",
+              "score": 0
+            },
+            {
+              "label": "Betula lenta",
+              "score": 0
+            },
+            {
+              "label": "Urtica dioica",
+              "score": 0
+            }
+          ],
+          [
+            {
+              "label": "Digitalis purpurea",
+              "score": 0.96875
+            },
+            {
+              "label": "Amorpha fruticosa",
+              "score": 0
+            },
+            {
+              "label": "Penstemon digitalis",
+              "score": 0
+            },
+            {
+              "label": "Betula lenta",
+              "score": 0
+            },
+            {
+              "label": "Urtica dioica",
+              "score": 0
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "marigold-bloom",
+      "expected": "marigold",
+      "originalCatalogId": "marigold",
+      "group": "catalog-species",
+      "actual": "marigold",
+      "status": "match",
+      "elapsedMs": 43,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Calendula officinalis",
+              "score": 0.80078125
+            },
+            {
+              "label": "Coreopsis lanceolata",
+              "score": 0.01171875
+            },
+            {
+              "label": "Geraea canescens",
+              "score": 0.0078125
+            },
+            {
+              "label": "Symphyotrichum novae-angliae",
+              "score": 0.00390625
+            },
+            {
+              "label": "Erigeron philadelphicus",
+              "score": 0.00390625
+            }
+          ],
+          [
+            {
+              "label": "Calendula officinalis",
+              "score": 0.82421875
+            },
+            {
+              "label": "Coreopsis lanceolata",
+              "score": 0.015625
+            },
+            {
+              "label": "Baileya multiradiata",
+              "score": 0.00390625
+            },
+            {
+              "label": "Geraea canescens",
+              "score": 0.00390625
+            },
+            {
+              "label": "Bouvardia ternifolia",
+              "score": 0.00390625
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "calla-bloom",
+      "expected": "calla",
+      "originalCatalogId": "calla",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "inconsistent-views",
+      "elapsedMs": 46,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Lilium martagon",
+              "score": 0.0859375
+            },
+            {
+              "label": "Lathyrus latifolius",
+              "score": 0.046875
+            },
+            {
+              "label": "Echinacea purpurea",
+              "score": 0.04296875
+            },
+            {
+              "label": "Arnoglossum plantagineum",
+              "score": 0.0234375
+            },
+            {
+              "label": "Plantago lanceolata",
+              "score": 0.01953125
+            }
+          ],
+          [
+            {
+              "label": "Trillium chloropetalum",
+              "score": 0.07421875
+            },
+            {
+              "label": "Lilium martagon",
+              "score": 0.06640625
+            },
+            {
+              "label": "Lathyrus latifolius",
+              "score": 0.0390625
+            },
+            {
+              "label": "Cypripedium reginae",
+              "score": 0.03125
+            },
+            {
+              "label": "Trillium recurvatum",
+              "score": 0.0234375
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "bluebell-bloom",
+      "expected": "bluebell",
+      "originalCatalogId": "bluebell",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "outside-catalog",
+      "elapsedMs": 51,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Anacamptis morio",
+              "score": 0.16015625
+            },
+            {
+              "label": "Clintonia andrewsiana",
+              "score": 0.16015625
+            },
+            {
+              "label": "Orchis mascula",
+              "score": 0.07421875
+            },
+            {
+              "label": "Anacamptis pyramidalis",
+              "score": 0.07421875
+            },
+            {
+              "label": "Dicentra formosa",
+              "score": 0.05078125
+            }
+          ],
+          [
+            {
+              "label": "Anacamptis morio",
+              "score": 0.4453125
+            },
+            {
+              "label": "Orchis mascula",
+              "score": 0.109375
+            },
+            {
+              "label": "Delphinium tricorne",
+              "score": 0.02734375
+            },
+            {
+              "label": "Anacamptis pyramidalis",
+              "score": 0.02734375
+            },
+            {
+              "label": "Desmodium canadense",
+              "score": 0.01953125
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "strelitzia-bloom",
+      "expected": "strelitzia",
+      "originalCatalogId": "strelitzia",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "low-score",
+      "elapsedMs": 48,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Strelitzia reginae",
+              "score": 0.3125
+            },
+            {
+              "label": "Canna indica",
+              "score": 0.078125
+            },
+            {
+              "label": "Eschscholzia californica",
+              "score": 0.0625
+            },
+            {
+              "label": "Castilleja tenuiflora",
+              "score": 0.0625
+            },
+            {
+              "label": "Aquilegia formosa",
+              "score": 0.02734375
+            }
+          ],
+          [
+            {
+              "label": "Strelitzia reginae",
+              "score": 0.3828125
+            },
+            {
+              "label": "Canna indica",
+              "score": 0.05859375
+            },
+            {
+              "label": "Eschscholzia californica",
+              "score": 0.05078125
+            },
+            {
+              "label": "Phormium tenax",
+              "score": 0.04296875
+            },
+            {
+              "label": "Castilleja tenuiflora",
+              "score": 0.02734375
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "holdout-sunflower",
+      "expected": "sunflower",
+      "originalCatalogId": "sunflower",
+      "group": "catalog-species",
+      "actual": "sunflower",
+      "status": "match",
+      "elapsedMs": 47,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Helianthus annuus",
+              "score": 0.96484375
+            },
+            {
+              "label": "Encelia californica",
+              "score": 0.00390625
+            },
+            {
+              "label": "Balsamorhiza sagittata",
+              "score": 0.00390625
+            },
+            {
+              "label": "Amorpha fruticosa",
+              "score": 0
+            },
+            {
+              "label": "Penstemon digitalis",
+              "score": 0
+            }
+          ],
+          [
+            {
+              "label": "Helianthus annuus",
+              "score": 0.96875
+            },
+            {
+              "label": "Balsamorhiza sagittata",
+              "score": 0.00390625
+            },
+            {
+              "label": "Amorpha fruticosa",
+              "score": 0
+            },
+            {
+              "label": "Penstemon digitalis",
+              "score": 0
+            },
+            {
+              "label": "Betula lenta",
+              "score": 0
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "holdout-poppy",
+      "expected": "poppy",
+      "originalCatalogId": "poppy",
+      "group": "catalog-species",
+      "actual": "poppy",
+      "status": "match",
+      "elapsedMs": 46,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Papaver rhoeas",
+              "score": 0.94921875
+            },
+            {
+              "label": "Campsis radicans",
+              "score": 0.015625
+            },
+            {
+              "label": "Hibiscus rosa-sinensis",
+              "score": 0.01171875
+            },
+            {
+              "label": "Tigridia pavonia",
+              "score": 0.00390625
+            },
+            {
+              "label": "Amorpha fruticosa",
+              "score": 0
+            }
+          ],
+          [
+            {
+              "label": "Papaver rhoeas",
+              "score": 0.984375
+            },
+            {
+              "label": "Hibiscus rosa-sinensis",
+              "score": 0.00390625
+            },
+            {
+              "label": "Campsis radicans",
+              "score": 0.00390625
+            },
+            {
+              "label": "Amorpha fruticosa",
+              "score": 0
+            },
+            {
+              "label": "Penstemon digitalis",
+              "score": 0
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "holdout-daisy",
+      "expected": "daisy",
+      "originalCatalogId": "daisy",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "outside-catalog",
+      "elapsedMs": 45,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Leucanthemum vulgare",
+              "score": 0.6875
+            },
+            {
+              "label": "Bellis perennis",
+              "score": 0.125
+            },
+            {
+              "label": "Erigeron karvinskianus",
+              "score": 0.01171875
+            },
+            {
+              "label": "Tanacetum parthenium",
+              "score": 0.01171875
+            },
+            {
+              "label": "Erigeron glaucus",
+              "score": 0.00390625
+            }
+          ],
+          [
+            {
+              "label": "Leucanthemum vulgare",
+              "score": 0.734375
+            },
+            {
+              "label": "Bellis perennis",
+              "score": 0.1015625
+            },
+            {
+              "label": "Tanacetum parthenium",
+              "score": 0.01171875
+            },
+            {
+              "label": "Erigeron karvinskianus",
+              "score": 0.00390625
+            },
+            {
+              "label": "Erigeron glaucus",
+              "score": 0.00390625
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "holdout-foxglove",
+      "expected": "foxglove",
+      "originalCatalogId": "foxglove",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "low-score",
+      "elapsedMs": 50,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Digitalis purpurea",
+              "score": 0.16015625
+            },
+            {
+              "label": "Veratrum californicum",
+              "score": 0.0234375
+            },
+            {
+              "label": "Frasera speciosa",
+              "score": 0.0234375
+            },
+            {
+              "label": "Veratrum viride",
+              "score": 0.01953125
+            },
+            {
+              "label": "Monarda punctata",
+              "score": 0.01953125
+            }
+          ],
+          [
+            {
+              "label": "Digitalis purpurea",
+              "score": 0.63671875
+            },
+            {
+              "label": "Hibiscus moscheutos",
+              "score": 0.046875
+            },
+            {
+              "label": "Frasera speciosa",
+              "score": 0.0234375
+            },
+            {
+              "label": "Acanthus mollis",
+              "score": 0.01171875
+            },
+            {
+              "label": "Veratrum viride",
+              "score": 0.01171875
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "holdout-marigold",
+      "expected": "marigold",
+      "originalCatalogId": "marigold",
+      "group": "catalog-species",
+      "actual": "marigold",
+      "status": "match",
+      "elapsedMs": 41,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Calendula officinalis",
+              "score": 0.94140625
+            },
+            {
+              "label": "Tetraneuris scaposa",
+              "score": 0.01171875
+            },
+            {
+              "label": "Ficaria verna",
+              "score": 0.0078125
+            },
+            {
+              "label": "Dahlia coccinea",
+              "score": 0.00390625
+            },
+            {
+              "label": "Eriophyllum lanatum",
+              "score": 0.00390625
+            }
+          ],
+          [
+            {
+              "label": "Calendula officinalis",
+              "score": 0.8125
+            },
+            {
+              "label": "Tetraneuris scaposa",
+              "score": 0.05078125
+            },
+            {
+              "label": "Heliopsis helianthoides",
+              "score": 0.015625
+            },
+            {
+              "label": "Ficaria verna",
+              "score": 0.015625
+            },
+            {
+              "label": "Dahlia coccinea",
+              "score": 0.01171875
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "holdout-calla",
+      "expected": "calla",
+      "originalCatalogId": "calla",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "outside-catalog",
+      "elapsedMs": 50,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Cypripedium reginae",
+              "score": 0.09375
+            },
+            {
+              "label": "Tigridia pavonia",
+              "score": 0.046875
+            },
+            {
+              "label": "Trillium chloropetalum",
+              "score": 0.03125
+            },
+            {
+              "label": "Trillium recurvatum",
+              "score": 0.0234375
+            },
+            {
+              "label": "Lilium martagon",
+              "score": 0.01953125
+            }
+          ],
+          [
+            {
+              "label": "Tigridia pavonia",
+              "score": 0.06640625
+            },
+            {
+              "label": "Symplocarpus foetidus",
+              "score": 0.04296875
+            },
+            {
+              "label": "Sarracenia alata",
+              "score": 0.03125
+            },
+            {
+              "label": "Cypripedium reginae",
+              "score": 0.03125
+            },
+            {
+              "label": "Veratrum californicum",
+              "score": 0.03125
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "holdout-bluebell",
+      "expected": "bluebell",
+      "originalCatalogId": "bluebell",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "outside-catalog",
+      "elapsedMs": 50,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Allium triquetrum",
+              "score": 0.68359375
+            },
+            {
+              "label": "Hydrophyllum virginianum",
+              "score": 0.046875
+            },
+            {
+              "label": "Spiranthes cernua",
+              "score": 0.015625
+            },
+            {
+              "label": "Aquilegia vulgaris",
+              "score": 0.01171875
+            },
+            {
+              "label": "Monarda fistulosa",
+              "score": 0.0078125
+            }
+          ],
+          [
+            {
+              "label": "Allium triquetrum",
+              "score": 0.87109375
+            },
+            {
+              "label": "Hydrophyllum virginianum",
+              "score": 0.0078125
+            },
+            {
+              "label": "Orchis mascula",
+              "score": 0.0078125
+            },
+            {
+              "label": "Spiranthes cernua",
+              "score": 0.0078125
+            },
+            {
+              "label": "Prosartes hookeri",
+              "score": 0.00390625
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "holdout-strelitzia",
+      "expected": "strelitzia",
+      "originalCatalogId": "strelitzia",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "outside-catalog",
+      "elapsedMs": 49,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Eschscholzia californica",
+              "score": 0.48046875
+            },
+            {
+              "label": "Strelitzia reginae",
+              "score": 0.09765625
+            },
+            {
+              "label": "Canna indica",
+              "score": 0.01953125
+            },
+            {
+              "label": "Clarkia amoena",
+              "score": 0.01171875
+            },
+            {
+              "label": "Fouquieria splendens",
+              "score": 0.01171875
+            }
+          ],
+          [
+            {
+              "label": "Eschscholzia californica",
+              "score": 0.21484375
+            },
+            {
+              "label": "Strelitzia reginae",
+              "score": 0.0859375
+            },
+            {
+              "label": "Justicia californica",
+              "score": 0.03125
+            },
+            {
+              "label": "Canna indica",
+              "score": 0.0234375
+            },
+            {
+              "label": "Fouquieria splendens",
+              "score": 0.01953125
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "holdout-lookalike-daisy",
+      "expected": null,
+      "originalCatalogId": null,
+      "group": "negative-control",
+      "actual": null,
+      "status": "unknown",
+      "reason": "outside-catalog",
+      "elapsedMs": 40,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Leucanthemum vulgare",
+              "score": 0.95703125
+            },
+            {
+              "label": "Bellis perennis",
+              "score": 0.00390625
+            },
+            {
+              "label": "Erigeron strigosus",
+              "score": 0.00390625
+            },
+            {
+              "label": "Amorpha fruticosa",
+              "score": 0
+            },
+            {
+              "label": "Penstemon digitalis",
+              "score": 0
+            }
+          ],
+          [
+            {
+              "label": "Leucanthemum vulgare",
+              "score": 0.93359375
+            },
+            {
+              "label": "Bellis perennis",
+              "score": 0.0078125
+            },
+            {
+              "label": "Erigeron strigosus",
+              "score": 0.00390625
+            },
+            {
+              "label": "Amorpha fruticosa",
+              "score": 0
+            },
+            {
+              "label": "Penstemon digitalis",
+              "score": 0
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "holdout-lookalike-marigold",
+      "expected": null,
+      "originalCatalogId": null,
+      "group": "negative-control",
+      "actual": null,
+      "status": "unknown",
+      "reason": "outside-catalog",
+      "elapsedMs": 49,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Heterotheca subaxillaris",
+              "score": 0.1875
+            },
+            {
+              "label": "Tetraneuris scaposa",
+              "score": 0.15234375
+            },
+            {
+              "label": "Madia elegans",
+              "score": 0.1015625
+            },
+            {
+              "label": "Coreopsis lanceolata",
+              "score": 0.05859375
+            },
+            {
+              "label": "Anisocarpus madioides",
+              "score": 0.046875
+            }
+          ],
+          [
+            {
+              "label": "Heterotheca subaxillaris",
+              "score": 0.36328125
+            },
+            {
+              "label": "Madia elegans",
+              "score": 0.12109375
+            },
+            {
+              "label": "Coreopsis lanceolata",
+              "score": 0.0390625
+            },
+            {
+              "label": "Tetraneuris scaposa",
+              "score": 0.03515625
+            },
+            {
+              "label": "Calendula officinalis",
+              "score": 0.03125
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "holdout-lookalike-poppy",
+      "expected": null,
+      "originalCatalogId": null,
+      "group": "negative-control",
+      "actual": null,
+      "status": "unknown",
+      "reason": "low-score",
+      "elapsedMs": 49,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Papaver rhoeas",
+              "score": 0.2578125
+            },
+            {
+              "label": "Mimulus cardinalis",
+              "score": 0.19140625
+            },
+            {
+              "label": "Papaver heterophyllum",
+              "score": 0.0859375
+            },
+            {
+              "label": "Ratibida columnifera",
+              "score": 0.02734375
+            },
+            {
+              "label": "Sphaeralcea ambigua",
+              "score": 0.01953125
+            }
+          ],
+          [
+            {
+              "label": "Papaver rhoeas",
+              "score": 0.67578125
+            },
+            {
+              "label": "Mimulus cardinalis",
+              "score": 0.07421875
+            },
+            {
+              "label": "Papaver heterophyllum",
+              "score": 0.0625
+            },
+            {
+              "label": "Sphaeralcea ambigua",
+              "score": 0.015625
+            },
+            {
+              "label": "Modiola caroliniana",
+              "score": 0.01171875
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "holdout-lookalike-foxglove",
+      "expected": null,
+      "originalCatalogId": null,
+      "group": "negative-control",
+      "actual": null,
+      "status": "unknown",
+      "reason": "low-score",
+      "elapsedMs": 60,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Digitalis purpurea",
+              "score": 0.3046875
+            },
+            {
+              "label": "Polystichum acrostichoides",
+              "score": 0.13671875
+            },
+            {
+              "label": "Asplenium platyneuron",
+              "score": 0.0234375
+            },
+            {
+              "label": "Physostegia virginiana",
+              "score": 0.015625
+            },
+            {
+              "label": "Iva annua",
+              "score": 0.01171875
+            }
+          ],
+          [
+            {
+              "label": "Digitalis purpurea",
+              "score": 0.19140625
+            },
+            {
+              "label": "Polystichum acrostichoides",
+              "score": 0.04296875
+            },
+            {
+              "label": "Yucca arkansana",
+              "score": 0.01171875
+            },
+            {
+              "label": "Vicia cracca",
+              "score": 0.0078125
+            },
+            {
+              "label": "Physostegia virginiana",
+              "score": 0.0078125
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "holdout-lookalike-calla",
+      "expected": null,
+      "originalCatalogId": null,
+      "group": "negative-control",
+      "actual": null,
+      "status": "unknown",
+      "reason": "outside-catalog",
+      "elapsedMs": 54,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Sarracenia purpurea",
+              "score": 0.2578125
+            },
+            {
+              "label": "Trillium erectum",
+              "score": 0.0390625
+            },
+            {
+              "label": "Cypripedium acaule",
+              "score": 0.02734375
+            },
+            {
+              "label": "Aquilegia canadensis",
+              "score": 0.0234375
+            },
+            {
+              "label": "Papaver rhoeas",
+              "score": 0.0234375
+            }
+          ],
+          [
+            {
+              "label": "Sarracenia alata",
+              "score": 0.0625
+            },
+            {
+              "label": "Sarracenia purpurea",
+              "score": 0.05078125
+            },
+            {
+              "label": "Tigridia pavonia",
+              "score": 0.05078125
+            },
+            {
+              "label": "Polygonum aviculare",
+              "score": 0.05078125
+            },
+            {
+              "label": "Trillium erectum",
+              "score": 0.04296875
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "holdout-lookalike-strelitzia",
+      "expected": null,
+      "originalCatalogId": null,
+      "group": "negative-control",
+      "actual": null,
+      "status": "unknown",
+      "reason": "outside-catalog",
+      "elapsedMs": 47,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Phormium tenax",
+              "score": 0.2109375
+            },
+            {
+              "label": "Phormium cookianum",
+              "score": 0.0625
+            },
+            {
+              "label": "Monstera deliciosa",
+              "score": 0.05859375
+            },
+            {
+              "label": "Aloe vera",
+              "score": 0.0390625
+            },
+            {
+              "label": "Agave lechuguilla",
+              "score": 0.0390625
+            }
+          ],
+          [
+            {
+              "label": "Phormium tenax",
+              "score": 0.3125
+            },
+            {
+              "label": "Aloe vera",
+              "score": 0.078125
+            },
+            {
+              "label": "Yucca baccata",
+              "score": 0.05859375
+            },
+            {
+              "label": "Agave lechuguilla",
+              "score": 0.05859375
+            },
+            {
+              "label": "Cordyline indivisa",
+              "score": 0.04296875
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "holdout-object-plastic-flower",
+      "expected": null,
+      "originalCatalogId": null,
+      "group": "negative-control",
+      "actual": null,
+      "status": "unknown",
+      "reason": "outside-catalog",
+      "elapsedMs": 48,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "None",
+              "score": 0.4453125
+            },
+            {
+              "label": "Punica granatum",
+              "score": 0.0546875
+            },
+            {
+              "label": "Plumeria rubra",
+              "score": 0.0546875
+            },
+            {
+              "label": "Prunus persica",
+              "score": 0.0078125
+            },
+            {
+              "label": "Taxodium distichum",
+              "score": 0.0078125
+            }
+          ],
+          [
+            {
+              "label": "None",
+              "score": 0.49609375
+            },
+            {
+              "label": "Plumeria rubra",
+              "score": 0.03125
+            },
+            {
+              "label": "Punica granatum",
+              "score": 0.015625
+            },
+            {
+              "label": "Euphorbia pulcherrima",
+              "score": 0.015625
+            },
+            {
+              "label": "Ipomopsis rubra",
+              "score": 0.015625
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "catalog-lavender",
+      "expected": "lavender",
+      "originalCatalogId": "lavender",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "low-score",
+      "elapsedMs": 52,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Lavandula stoechas",
+              "score": 0.94140625
+            },
+            {
+              "label": "Prunella vulgaris",
+              "score": 0.00390625
+            },
+            {
+              "label": "Trichostema lanatum",
+              "score": 0.00390625
+            },
+            {
+              "label": "Lupinus albifrons",
+              "score": 0.00390625
+            },
+            {
+              "label": "Amorpha fruticosa",
+              "score": 0
+            }
+          ],
+          [
+            {
+              "label": "Lavandula stoechas",
+              "score": 0.61328125
+            },
+            {
+              "label": "Trichostema lanatum",
+              "score": 0.04296875
+            },
+            {
+              "label": "Prunella vulgaris",
+              "score": 0.015625
+            },
+            {
+              "label": "Delphinium nuttallianum",
+              "score": 0.01171875
+            },
+            {
+              "label": "Lupinus albifrons",
+              "score": 0.0078125
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "catalog-cowslip",
+      "expected": "cowslip",
+      "originalCatalogId": "cowslip",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "low-score",
+      "elapsedMs": 46,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Primula veris",
+              "score": 0.48046875
+            },
+            {
+              "label": "Pyrrhopappus pauciflorus",
+              "score": 0.06640625
+            },
+            {
+              "label": "Oenothera biennis",
+              "score": 0.05859375
+            },
+            {
+              "label": "Oxalis pes-caprae",
+              "score": 0.01953125
+            },
+            {
+              "label": "Uvularia grandiflora",
+              "score": 0.01953125
+            }
+          ],
+          [
+            {
+              "label": "Primula veris",
+              "score": 0.84375
+            },
+            {
+              "label": "Oenothera biennis",
+              "score": 0.03125
+            },
+            {
+              "label": "Oxalis pes-caprae",
+              "score": 0.0234375
+            },
+            {
+              "label": "Pyrrhopappus pauciflorus",
+              "score": 0.015625
+            },
+            {
+              "label": "Uvularia grandiflora",
+              "score": 0.01171875
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "catalog-primrose",
+      "expected": "primrose",
+      "originalCatalogId": "primrose",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "outside-catalog",
+      "elapsedMs": 60,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Houstonia caerulea",
+              "score": 0.03125
+            },
+            {
+              "label": "Viola tricolor",
+              "score": 0.0234375
+            },
+            {
+              "label": "Phlox diffusa",
+              "score": 0.01953125
+            },
+            {
+              "label": "Nemastylis geminiflora",
+              "score": 0.015625
+            },
+            {
+              "label": "Senecio elegans",
+              "score": 0.01171875
+            }
+          ],
+          [
+            {
+              "label": "Viola tricolor",
+              "score": 0.0625
+            },
+            {
+              "label": "Houstonia caerulea",
+              "score": 0.05078125
+            },
+            {
+              "label": "Phlox diffusa",
+              "score": 0.0390625
+            },
+            {
+              "label": "Sisyrinchium bellum",
+              "score": 0.0234375
+            },
+            {
+              "label": "Cardamine pratensis",
+              "score": 0.0234375
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "catalog-sweet-violet",
+      "expected": "sweet-violet",
+      "originalCatalogId": "sweet-violet",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "low-score",
+      "elapsedMs": 51,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Viola tricolor",
+              "score": 0.421875
+            },
+            {
+              "label": "Viola odorata",
+              "score": 0.171875
+            },
+            {
+              "label": "Viola bicolor",
+              "score": 0.171875
+            },
+            {
+              "label": "Viola sororia",
+              "score": 0.0859375
+            },
+            {
+              "label": "Viola adunca",
+              "score": 0.01171875
+            }
+          ],
+          [
+            {
+              "label": "Viola tricolor",
+              "score": 0.29296875
+            },
+            {
+              "label": "Viola bicolor",
+              "score": 0.23828125
+            },
+            {
+              "label": "Viola odorata",
+              "score": 0.1953125
+            },
+            {
+              "label": "Viola sororia",
+              "score": 0.1328125
+            },
+            {
+              "label": "Viola pedata",
+              "score": 0.0234375
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "catalog-wild-pansy",
+      "expected": "wild-pansy",
+      "originalCatalogId": "wild-pansy",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "outside-catalog",
+      "elapsedMs": 53,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Sisyrinchium bellum",
+              "score": 0.33984375
+            },
+            {
+              "label": "Polemonium occidentale",
+              "score": 0.0859375
+            },
+            {
+              "label": "Linum lewisii",
+              "score": 0.0625
+            },
+            {
+              "label": "Houstonia caerulea",
+              "score": 0.02734375
+            },
+            {
+              "label": "Cosmos bipinnatus",
+              "score": 0.01953125
+            }
+          ],
+          [
+            {
+              "label": "Geranium maculatum",
+              "score": 0.2734375
+            },
+            {
+              "label": "Linum lewisii",
+              "score": 0.18359375
+            },
+            {
+              "label": "Viola tricolor",
+              "score": 0.13671875
+            },
+            {
+              "label": "Polemonium occidentale",
+              "score": 0.04296875
+            },
+            {
+              "label": "Veronica persica",
+              "score": 0.04296875
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "catalog-wood-anemone",
+      "expected": "wood-anemone",
+      "originalCatalogId": "wood-anemone",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "low-score",
+      "elapsedMs": 46,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Anemone nemorosa",
+              "score": 0.39453125
+            },
+            {
+              "label": "Anemone canadensis",
+              "score": 0.07421875
+            },
+            {
+              "label": "Anemone quinquefolia",
+              "score": 0.05859375
+            },
+            {
+              "label": "Penstemon digitalis",
+              "score": 0.03125
+            },
+            {
+              "label": "Podophyllum peltatum",
+              "score": 0.03125
+            }
+          ],
+          [
+            {
+              "label": "Anemone nemorosa",
+              "score": 0.2265625
+            },
+            {
+              "label": "Anemone quinquefolia",
+              "score": 0.078125
+            },
+            {
+              "label": "Penstemon digitalis",
+              "score": 0.0546875
+            },
+            {
+              "label": "Trillium grandiflorum",
+              "score": 0.0546875
+            },
+            {
+              "label": "Podophyllum peltatum",
+              "score": 0.046875
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "catalog-hepatica",
+      "expected": "hepatica",
+      "originalCatalogId": "hepatica",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "outside-catalog",
+      "elapsedMs": 51,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Anemone acutiloba",
+              "score": 0.390625
+            },
+            {
+              "label": "Anemone americana",
+              "score": 0.14453125
+            },
+            {
+              "label": "Anemone hepatica",
+              "score": 0.1328125
+            },
+            {
+              "label": "Rubus odoratus",
+              "score": 0.0078125
+            },
+            {
+              "label": "Spergularia rubra",
+              "score": 0.0078125
+            }
+          ],
+          [
+            {
+              "label": "Anemone acutiloba",
+              "score": 0.62890625
+            },
+            {
+              "label": "Anemone americana",
+              "score": 0.10546875
+            },
+            {
+              "label": "Anemone hepatica",
+              "score": 0.09375
+            },
+            {
+              "label": "Spergularia rubra",
+              "score": 0.0078125
+            },
+            {
+              "label": "Erodium cicutarium",
+              "score": 0.00390625
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "catalog-columbine",
+      "expected": "columbine",
+      "originalCatalogId": "columbine",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "inconsistent-views",
+      "elapsedMs": 70,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Aquilegia vulgaris",
+              "score": 0.43359375
+            },
+            {
+              "label": "Aquilegia canadensis",
+              "score": 0.23828125
+            },
+            {
+              "label": "Capnoides sempervirens",
+              "score": 0.04296875
+            },
+            {
+              "label": "Clematis pitcheri",
+              "score": 0.03125
+            },
+            {
+              "label": "Aquilegia formosa",
+              "score": 0.015625
+            }
+          ],
+          [
+            {
+              "label": "Aquilegia canadensis",
+              "score": 0.3046875
+            },
+            {
+              "label": "Aquilegia vulgaris",
+              "score": 0.125
+            },
+            {
+              "label": "Calochortus albus",
+              "score": 0.08203125
+            },
+            {
+              "label": "Capnoides sempervirens",
+              "score": 0.02734375
+            },
+            {
+              "label": "Cypripedium acaule",
+              "score": 0.0234375
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "catalog-coneflower",
+      "expected": "coneflower",
+      "originalCatalogId": "coneflower",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "low-score",
+      "elapsedMs": 54,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Echinacea purpurea",
+              "score": 0.328125
+            },
+            {
+              "label": "Echinacea pallida",
+              "score": 0.296875
+            },
+            {
+              "label": "Lilium martagon",
+              "score": 0.01171875
+            },
+            {
+              "label": "Rudbeckia laciniata",
+              "score": 0.01171875
+            },
+            {
+              "label": "Prosthechea cochleata",
+              "score": 0.0078125
+            }
+          ],
+          [
+            {
+              "label": "Echinacea purpurea",
+              "score": 0.4453125
+            },
+            {
+              "label": "Echinacea pallida",
+              "score": 0.22265625
+            },
+            {
+              "label": "Lilium martagon",
+              "score": 0.0078125
+            },
+            {
+              "label": "Symphyotrichum cordifolium",
+              "score": 0.0078125
+            },
+            {
+              "label": "Rudbeckia laciniata",
+              "score": 0.00390625
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "catalog-cosmos",
+      "expected": "cosmos",
+      "originalCatalogId": "cosmos",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "outside-catalog",
+      "elapsedMs": 45,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Trifolium pratense",
+              "score": 0.3203125
+            },
+            {
+              "label": "Scabiosa atropurpurea",
+              "score": 0.06640625
+            },
+            {
+              "label": "Armeria maritima",
+              "score": 0.0546875
+            },
+            {
+              "label": "Monarda citriodora",
+              "score": 0.0234375
+            },
+            {
+              "label": "Anacamptis pyramidalis",
+              "score": 0.015625
+            }
+          ],
+          [
+            {
+              "label": "Trifolium pratense",
+              "score": 0.4765625
+            },
+            {
+              "label": "Armeria maritima",
+              "score": 0.09765625
+            },
+            {
+              "label": "Scabiosa atropurpurea",
+              "score": 0.05859375
+            },
+            {
+              "label": "Anacamptis pyramidalis",
+              "score": 0.046875
+            },
+            {
+              "label": "Erigeron glaucus",
+              "score": 0.00390625
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "catalog-dahlia",
+      "expected": "dahlia",
+      "originalCatalogId": "dahlia",
+      "group": "catalog-species",
+      "actual": "dahlia",
+      "status": "match",
+      "elapsedMs": 75,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Dahlia coccinea",
+              "score": 0.9609375
+            },
+            {
+              "label": "Cosmos bipinnatus",
+              "score": 0.00390625
+            },
+            {
+              "label": "Tagetes lunulata",
+              "score": 0.00390625
+            },
+            {
+              "label": "Gaillardia pulchella",
+              "score": 0.00390625
+            },
+            {
+              "label": "Amorpha fruticosa",
+              "score": 0
+            }
+          ],
+          [
+            {
+              "label": "Dahlia coccinea",
+              "score": 0.94921875
+            },
+            {
+              "label": "Cosmos bipinnatus",
+              "score": 0.01171875
+            },
+            {
+              "label": "Tagetes lunulata",
+              "score": 0.00390625
+            },
+            {
+              "label": "Zinnia peruviana",
+              "score": 0.00390625
+            },
+            {
+              "label": "Gaillardia pulchella",
+              "score": 0.00390625
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "catalog-yellow-iris",
+      "expected": "yellow-iris",
+      "originalCatalogId": "yellow-iris",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "outside-catalog",
+      "elapsedMs": 60,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "None",
+              "score": 0.453125
+            },
+            {
+              "label": "Desmanthus illinoensis",
+              "score": 0.046875
+            },
+            {
+              "label": "Symplocarpus foetidus",
+              "score": 0.015625
+            },
+            {
+              "label": "Asimina triloba",
+              "score": 0.015625
+            },
+            {
+              "label": "Cyathea medullaris",
+              "score": 0.0078125
+            }
+          ],
+          [
+            {
+              "label": "None",
+              "score": 0.7734375
+            },
+            {
+              "label": "Desmanthus illinoensis",
+              "score": 0.00390625
+            },
+            {
+              "label": "Dicksonia squarrosa",
+              "score": 0.00390625
+            },
+            {
+              "label": "Cyathea medullaris",
+              "score": 0.00390625
+            },
+            {
+              "label": "Symplocarpus foetidus",
+              "score": 0.00390625
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "catalog-martagon-lily",
+      "expected": "martagon-lily",
+      "originalCatalogId": "martagon-lily",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "low-score",
+      "elapsedMs": 59,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Lilium martagon",
+              "score": 0.49609375
+            },
+            {
+              "label": "Lilium michiganense",
+              "score": 0.05078125
+            },
+            {
+              "label": "Asclepias incarnata",
+              "score": 0.01953125
+            },
+            {
+              "label": "Calycanthus occidentalis",
+              "score": 0.015625
+            },
+            {
+              "label": "Comarum palustre",
+              "score": 0.015625
+            }
+          ],
+          [
+            {
+              "label": "Lilium martagon",
+              "score": 0.609375
+            },
+            {
+              "label": "Asclepias incarnata",
+              "score": 0.0546875
+            },
+            {
+              "label": "Calycanthus occidentalis",
+              "score": 0.03125
+            },
+            {
+              "label": "Clematis pitcheri",
+              "score": 0.0234375
+            },
+            {
+              "label": "Lilium michiganense",
+              "score": 0.015625
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "catalog-cornflower",
+      "expected": "cornflower",
+      "originalCatalogId": "cornflower",
+      "group": "catalog-species",
+      "actual": "cornflower",
+      "status": "match",
+      "elapsedMs": 52,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Centaurea cyanus",
+              "score": 0.87890625
+            },
+            {
+              "label": "Cichorium intybus",
+              "score": 0.0234375
+            },
+            {
+              "label": "Monarda fistulosa",
+              "score": 0.00390625
+            },
+            {
+              "label": "Iris douglasiana",
+              "score": 0.00390625
+            },
+            {
+              "label": "Penstemon rydbergii",
+              "score": 0.00390625
+            }
+          ],
+          [
+            {
+              "label": "Centaurea cyanus",
+              "score": 0.8984375
+            },
+            {
+              "label": "Cichorium intybus",
+              "score": 0.02734375
+            },
+            {
+              "label": "Iris douglasiana",
+              "score": 0.00390625
+            },
+            {
+              "label": "Centaurea montana",
+              "score": 0.00390625
+            },
+            {
+              "label": "Penstemon rydbergii",
+              "score": 0.00390625
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "catalog-forget-me-not",
+      "expected": "forget-me-not",
+      "originalCatalogId": "forget-me-not",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "outside-catalog",
+      "elapsedMs": 47,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Myosotis latifolia",
+              "score": 0.30078125
+            },
+            {
+              "label": "Myosotis scorpioides",
+              "score": 0.13671875
+            },
+            {
+              "label": "Houstonia pusilla",
+              "score": 0.01953125
+            },
+            {
+              "label": "Mazus pumilus",
+              "score": 0.015625
+            },
+            {
+              "label": "Myosotis sylvatica",
+              "score": 0.015625
+            }
+          ],
+          [
+            {
+              "label": "Myosotis latifolia",
+              "score": 0.19140625
+            },
+            {
+              "label": "Myosotis scorpioides",
+              "score": 0.17578125
+            },
+            {
+              "label": "Houstonia pusilla",
+              "score": 0.078125
+            },
+            {
+              "label": "Mazus pumilus",
+              "score": 0.01953125
+            },
+            {
+              "label": "Phyla nodiflora",
+              "score": 0.01953125
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "catalog-snapdragon",
+      "expected": "snapdragon",
+      "originalCatalogId": "snapdragon",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "outside-catalog",
+      "elapsedMs": 56,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Vicia sativa",
+              "score": 0.31640625
+            },
+            {
+              "label": "Antirrhinum majus",
+              "score": 0.046875
+            },
+            {
+              "label": "Lathyrus latifolius",
+              "score": 0.03125
+            },
+            {
+              "label": "Epilobium hirsutum",
+              "score": 0.0234375
+            },
+            {
+              "label": "Phyllodoce empetriformis",
+              "score": 0.01953125
+            }
+          ],
+          [
+            {
+              "label": "Vicia sativa",
+              "score": 0.26953125
+            },
+            {
+              "label": "Rhododendron canadense",
+              "score": 0.0625
+            },
+            {
+              "label": "Kalmia polifolia",
+              "score": 0.02734375
+            },
+            {
+              "label": "Lythrum salicaria",
+              "score": 0.01953125
+            },
+            {
+              "label": "Phyllodoce breweri",
+              "score": 0.015625
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "catalog-periwinkle",
+      "expected": "periwinkle",
+      "originalCatalogId": "periwinkle",
+      "group": "catalog-species",
+      "actual": "periwinkle",
+      "status": "match",
+      "elapsedMs": 42,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Vinca minor",
+              "score": 0.80859375
+            },
+            {
+              "label": "Viola sororia",
+              "score": 0.01171875
+            },
+            {
+              "label": "Viola pedata",
+              "score": 0.0078125
+            },
+            {
+              "label": "Nuttallanthus canadensis",
+              "score": 0.00390625
+            },
+            {
+              "label": "Polemonium reptans",
+              "score": 0.00390625
+            }
+          ],
+          [
+            {
+              "label": "Vinca minor",
+              "score": 0.80859375
+            },
+            {
+              "label": "Vinca major",
+              "score": 0.015625
+            },
+            {
+              "label": "Viola sororia",
+              "score": 0.0078125
+            },
+            {
+              "label": "Viola pedata",
+              "score": 0.00390625
+            },
+            {
+              "label": "Collinsia parviflora",
+              "score": 0.00390625
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "catalog-passionflower",
+      "expected": "passionflower",
+      "originalCatalogId": "passionflower",
+      "group": "catalog-species",
+      "actual": "passionflower",
+      "status": "match",
+      "elapsedMs": 42,
+      "pass": true,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Passiflora caerulea",
+              "score": 0.94140625
+            },
+            {
+              "label": "Passiflora incarnata",
+              "score": 0.01171875
+            },
+            {
+              "label": "Centaurea montana",
+              "score": 0.00390625
+            },
+            {
+              "label": "Amorpha fruticosa",
+              "score": 0
+            },
+            {
+              "label": "Penstemon digitalis",
+              "score": 0
+            }
+          ],
+          [
+            {
+              "label": "Passiflora caerulea",
+              "score": 0.9296875
+            },
+            {
+              "label": "Passiflora incarnata",
+              "score": 0.01171875
+            },
+            {
+              "label": "Centaurea montana",
+              "score": 0.00390625
+            },
+            {
+              "label": "Symphyotrichum novae-angliae",
+              "score": 0.00390625
+            },
+            {
+              "label": "Sisyrinchium bellum",
+              "score": 0.00390625
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "catalog-buttercup",
+      "expected": "buttercup",
+      "originalCatalogId": "buttercup",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "outside-catalog",
+      "elapsedMs": 45,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Caltha palustris",
+              "score": 0.29296875
+            },
+            {
+              "label": "Nuphar lutea",
+              "score": 0.07421875
+            },
+            {
+              "label": "Ranunculus repens",
+              "score": 0.05859375
+            },
+            {
+              "label": "Iris pseudacorus",
+              "score": 0.0390625
+            },
+            {
+              "label": "Erythronium grandiflorum",
+              "score": 0.02734375
+            }
+          ],
+          [
+            {
+              "label": "Caltha palustris",
+              "score": 0.125
+            },
+            {
+              "label": "Nuphar lutea",
+              "score": 0.0703125
+            },
+            {
+              "label": "Iris pseudacorus",
+              "score": 0.0546875
+            },
+            {
+              "label": "Taraxacum officinale",
+              "score": 0.046875
+            },
+            {
+              "label": "Ratibida pinnata",
+              "score": 0.04296875
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    },
+    {
+      "id": "catalog-herb-robert",
+      "expected": "herb-robert",
+      "originalCatalogId": "herb-robert",
+      "group": "catalog-species",
+      "actual": null,
+      "status": "unknown",
+      "reason": "low-score",
+      "elapsedMs": 51,
+      "pass": false,
+      "diagnostics": {
+        "views": [
+          [
+            {
+              "label": "Geranium robertianum",
+              "score": 0.69140625
+            },
+            {
+              "label": "Erodium cicutarium",
+              "score": 0.0703125
+            },
+            {
+              "label": "Erodium botrys",
+              "score": 0.0234375
+            },
+            {
+              "label": "Petrorhagia dubia",
+              "score": 0.01953125
+            },
+            {
+              "label": "Geranium molle",
+              "score": 0.0078125
+            }
+          ],
+          [
+            {
+              "label": "Geranium robertianum",
+              "score": 0.66796875
+            },
+            {
+              "label": "Erodium cicutarium",
+              "score": 0.07421875
+            },
+            {
+              "label": "Petrorhagia dubia",
+              "score": 0.0234375
+            },
+            {
+              "label": "Erodium botrys",
+              "score": 0.01171875
+            },
+            {
+              "label": "Epilobium brachycarpum",
+              "score": 0.0078125
+            }
+          ]
+        ],
+        "policy": {
+          "minScore": 0.75,
+          "minMargin": 0.3,
+          "minMean": 0.8
+        }
+      }
+    }
+  ],
+  "browser": "157.0.8103.38",
+  "preprocessing": "shipped recognizer",
+  "externalRequests": [],
+  "summary": {
+    "total": 57,
+    "known": 46,
+    "correctlyAccepted": 15,
+    "knownRejected": 31,
+    "negatives": 11,
+    "negativesRejected": 11,
+    "wrongAccepted": 0,
+    "uncoveredSpecies": [
+      "bluebell",
+      "strelitzia",
+      "hibiscus",
+      "daffodil",
+      "lavender",
+      "cowslip",
+      "primrose",
+      "sweet-violet",
+      "wild-pansy",
+      "wood-anemone",
+      "hepatica",
+      "columbine",
+      "coneflower",
+      "cosmos",
+      "yellow-iris",
+      "martagon-lily",
+      "forget-me-not",
+      "snapdragon",
+      "buttercup",
+      "herb-robert"
+    ],
+    "coverageStatus": "incomplete"
+  }
+}
